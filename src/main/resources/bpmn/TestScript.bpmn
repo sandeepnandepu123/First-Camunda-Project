@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1ffaxiu" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.49.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1ffaxiu" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.51.1" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
   <bpmn:collaboration id="Collaboration_19jrjev">
     <bpmn:participant id="Participant_05zjo7e" name="FirstProcess" processRef="FirstProcess" />
   </bpmn:collaboration>
@@ -16,25 +16,13 @@
       <bpmn:incoming>Flow_0ip97gj</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:userTask id="Activity_06c5mr3">
+      <bpmn:incoming>Flow_1sala4d</bpmn:incoming>
       <bpmn:outgoing>Flow_0ip97gj</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:scriptTask id="Activity_1v3agld" name="ExternalScriptTask" scriptFormat="JavaScript" camunda:resource="external_script.js">
       <bpmn:incoming>Flow_1z1077o</bpmn:incoming>
       <bpmn:outgoing>Flow_1dhexbu</bpmn:outgoing>
     </bpmn:scriptTask>
-    <bpmn:serviceTask id="Activity_0vpxsbi" name="TestJavaDelegate" camunda:delegateExpression="${testJavaDelegate}">
-      <bpmn:extensionElements>
-        <camunda:inputOutput>
-          <camunda:inputParameter name="Input_3tnddhq" />
-        </camunda:inputOutput>
-      </bpmn:extensionElements>
-      <bpmn:incoming>Flow_1v428b2</bpmn:incoming>
-    </bpmn:serviceTask>
-    <bpmn:sequenceFlow id="Flow_1poqu54" sourceRef="StartEvent_1" targetRef="Activity_07glm4z" />
-    <bpmn:sequenceFlow id="Flow_1z1077o" sourceRef="Activity_07glm4z" targetRef="Activity_1v3agld" />
-    <bpmn:sequenceFlow id="Flow_0ip97gj" sourceRef="Activity_06c5mr3" targetRef="Event_1eq0zmu" />
-    <bpmn:sequenceFlow id="Flow_1dhexbu" sourceRef="Activity_1v3agld" targetRef="Activity_1jvm46k" />
-    <bpmn:sequenceFlow id="Flow_1v428b2" sourceRef="Activity_1jvm46k" targetRef="Activity_0vpxsbi" />
     <bpmn:serviceTask id="Activity_1jvm46k" name="TestJavaClassTask" camunda:class="org.camunda.bpm.spring.boot.example.simple.kumar.service.TestJavaClassExample">
       <bpmn:extensionElements>
         <camunda:inputOutput>
@@ -45,6 +33,21 @@
       <bpmn:incoming>Flow_1dhexbu</bpmn:incoming>
       <bpmn:outgoing>Flow_1v428b2</bpmn:outgoing>
     </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_0vpxsbi" name="TestJavaDelegate" camunda:delegateExpression="${testJavaDelegate}">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="Input_3tnddhq" />
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1v428b2</bpmn:incoming>
+      <bpmn:outgoing>Flow_1sala4d</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_1poqu54" sourceRef="StartEvent_1" targetRef="Activity_07glm4z" />
+    <bpmn:sequenceFlow id="Flow_1z1077o" sourceRef="Activity_07glm4z" targetRef="Activity_1v3agld" />
+    <bpmn:sequenceFlow id="Flow_0ip97gj" sourceRef="Activity_06c5mr3" targetRef="Event_1eq0zmu" />
+    <bpmn:sequenceFlow id="Flow_1sala4d" sourceRef="Activity_0vpxsbi" targetRef="Activity_06c5mr3" />
+    <bpmn:sequenceFlow id="Flow_1dhexbu" sourceRef="Activity_1v3agld" targetRef="Activity_1jvm46k" />
+    <bpmn:sequenceFlow id="Flow_1v428b2" sourceRef="Activity_1jvm46k" targetRef="Activity_0vpxsbi" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_19jrjev">
@@ -69,12 +72,12 @@
         <dc:Bounds x="560" y="170" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1tlljyo_di" bpmnElement="Activity_0vpxsbi">
-        <dc:Bounds x="970" y="170" width="100" height="80" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1iqddx0_di" bpmnElement="Activity_1jvm46k">
         <dc:Bounds x="770" y="170" width="100" height="80" />
         <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1tlljyo_di" bpmnElement="Activity_0vpxsbi">
+        <dc:Bounds x="970" y="170" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_1poqu54_di" bpmnElement="Flow_1poqu54">
         <di:waypoint x="298" y="210" />
@@ -87,6 +90,10 @@
       <bpmndi:BPMNEdge id="Flow_0ip97gj_di" bpmnElement="Flow_0ip97gj">
         <di:waypoint x="1270" y="210" />
         <di:waypoint x="1302" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1sala4d_di" bpmnElement="Flow_1sala4d">
+        <di:waypoint x="1070" y="210" />
+        <di:waypoint x="1170" y="210" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1dhexbu_di" bpmnElement="Flow_1dhexbu">
         <di:waypoint x="660" y="210" />
