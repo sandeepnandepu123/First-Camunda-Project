@@ -1,0 +1,58 @@
+{
+  "components": [
+    {
+      "label": "student Name",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1ovzoap",
+        "columns": null
+      },
+      "id": "Field_0sq1ucv",
+      "key": "studentName"
+    },
+    {
+      "label": "Days",
+      "type": "number",
+      "layout": {
+        "row": "Row_1mry8c3",
+        "columns": null
+      },
+      "id": "Field_1x6g3wz",
+      "key": "numberOfDays"
+    },
+    {
+      "label": "Approved ?",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0t5vxbf",
+        "columns": null
+      },
+      "id": "Field_06oxc0i",
+      "key": "Teacher_approved"
+    },
+    {
+      "subtype": "datetime",
+      "dateLabel": "Date of Approval",
+      "type": "datetime",
+      "layout": {
+        "row": "Row_0lq2ns5",
+        "columns": null
+      },
+      "id": "Field_0e76ear",
+      "key": "dateofTime_approved",
+      "timeLabel": "Time",
+      "timeSerializingFormat": "utc_offset",
+      "timeInterval": 15,
+      "use24h": true
+    }
+  ],
+  "type": "default",
+  "id": "studentLeaveForm",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.49.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

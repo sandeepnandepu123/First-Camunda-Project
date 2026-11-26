@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Approval Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: auto;
+            padding: 25px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 9px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Approval Form</h2>
+
+    <form role="form">
+
+        <!-- Student Name -->
+        <label>Student Name</label>
+        <input type="text"
+               cam-variable-name="studentName"
+               cam-variable-type="String"
+               required />
+
+        <!-- Number of Days -->
+        <label>Number Of Days</label>
+        <input type="number"
+               cam-variable-name="numberOfDays"
+               cam-variable-type="Integer"
+               min="1"
+               required />
+
+        <!-- Teacher Approval -->
+        <label>Teacher Approved</label>
+        <select cam-variable-name="Teacher_approved"
+                cam-variable-type="Boolean"
+                required>
+            <option value="">Select Approval</option>
+            <option value="true">True</option>
+            <option value="false">False</option>
+        </select>
+
+        <!-- Approval Date and Time -->
+        <label>Date and Time Approved</label>
+        <input type="datetime-local"
+               cam-variable-name="dateOfTime_approved"
+               cam-variable-type="Date" />
+
+        <!-- Remarks -->
+        <label>Remarks</label>
+        <textarea cam-variable-name="Remarks"
+                  cam-variable-type="String"
+                  rows="4">
+        </textarea>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,18 @@
+print("Hello , From script task");
+var gpa = execution.getVariable("gpa");
+var discountRate = 0;
+if(gpa>8 && gpa<=10){
+discountRate = 30;
+}
+else if(gpa>6 && gpa<8){
+discountRate =20;
+}
+else if(gpa>=5 && gpa<6){
+discountRate = 10;
+}
+else{
+discountRate = 0;
+}
+execution.setVariable("discountRate",discountRate);
+print("student gpa :" + gpa);
+print("calculated discountRate :" + discountRate + " % ");

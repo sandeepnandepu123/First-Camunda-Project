@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_0b8khsb" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.49.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+  <bpmn:collaboration id="Collaboration_0elm8os">
+    <bpmn:participant id="Participant_1hcn5yo" name="Forms Example" processRef="FormsExample" />
+  </bpmn:collaboration>
+  <bpmn:process id="FormsExample" name="Forms Example" isExecutable="true" camunda:historyTimeToLive="30">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>Flow_0zp2ls4</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Activity_19y0xkw" name="Review Leave">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="student" label="StudentName" type="string" />
+          <camunda:formField id="days" label="Number of Days" type="long" />
+          <camunda:formField id="approved" label="Approved ?" type="boolean" defaultValue="false" />
+          <camunda:formField id="remarks" label="Any Remarks ?" type="string" />
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0zp2ls4</bpmn:incoming>
+      <bpmn:outgoing>Flow_13mg0el</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_054ydl0">
+      <bpmn:incoming>Flow_13mg0el</bpmn:incoming>
+      <bpmn:outgoing>Flow_0zv0hjj</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0pzhpj5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Event_0qcrr8y">
+      <bpmn:incoming>Flow_0pzhpj5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="Activity_0b1dvuk" name="Register Leave" camunda:formRef="studentLeaveForm" camunda:formRefBinding="latest">
+      <bpmn:incoming>Flow_0zv0hjj</bpmn:incoming>
+      <bpmn:outgoing>Flow_1e1gus1</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_0zp2ls4" sourceRef="StartEvent_1" targetRef="Activity_19y0xkw" />
+    <bpmn:sequenceFlow id="Flow_13mg0el" sourceRef="Activity_19y0xkw" targetRef="Gateway_054ydl0" />
+    <bpmn:sequenceFlow id="Flow_0zv0hjj" name="yes" sourceRef="Gateway_054ydl0" targetRef="Activity_0b1dvuk">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${approved == true}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0pzhpj5" name="No" sourceRef="Gateway_054ydl0" targetRef="Event_0qcrr8y" />
+    <bpmn:sequenceFlow id="Flow_1e1gus1" sourceRef="Activity_0b1dvuk" targetRef="Activity_0jp044o" />
+    <bpmn:endEvent id="Event_1t55nj5">
+      <bpmn:incoming>Flow_1jmtb8i</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1jmtb8i" sourceRef="Activity_0jp044o" targetRef="Event_1t55nj5" />
+    <bpmn:userTask id="Activity_0jp044o" name="Custom Forms" camunda:formKey="embedded:/Forms/fr/basic.html">
+      <bpmn:incoming>Flow_1e1gus1</bpmn:incoming>
+      <bpmn:outgoing>Flow_1jmtb8i</bpmn:outgoing>
+    </bpmn:userTask>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_0elm8os">
+      <bpmndi:BPMNShape id="Participant_1hcn5yo_di" bpmnElement="Participant_1hcn5yo" isHorizontal="true">
+        <dc:Bounds x="160" y="98" width="780" height="250" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="212" y="182" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_062ps0u_di" bpmnElement="Activity_19y0xkw">
+        <dc:Bounds x="300" y="160" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_054ydl0_di" bpmnElement="Gateway_054ydl0" isMarkerVisible="true">
+        <dc:Bounds x="455" y="175" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0qcrr8y_di" bpmnElement="Event_0qcrr8y">
+        <dc:Bounds x="722" y="292" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0e6rccf_di" bpmnElement="Activity_0b1dvuk">
+        <dc:Bounds x="560" y="160" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1t55nj5_di" bpmnElement="Event_1t55nj5">
+        <dc:Bounds x="882" y="182" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_02cumle_di" bpmnElement="Activity_0jp044o">
+        <dc:Bounds x="730" y="160" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0zp2ls4_di" bpmnElement="Flow_0zp2ls4">
+        <di:waypoint x="248" y="200" />
+        <di:waypoint x="300" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13mg0el_di" bpmnElement="Flow_13mg0el">
+        <di:waypoint x="400" y="200" />
+        <di:waypoint x="455" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0zv0hjj_di" bpmnElement="Flow_0zv0hjj">
+        <di:waypoint x="505" y="200" />
+        <di:waypoint x="560" y="200" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="510" y="173" width="27" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0pzhpj5_di" bpmnElement="Flow_0pzhpj5">
+        <di:waypoint x="480" y="225" />
+        <di:waypoint x="480" y="310" />
+        <di:waypoint x="722" y="310" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="489" y="277.5" width="31" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1e1gus1_di" bpmnElement="Flow_1e1gus1">
+        <di:waypoint x="660" y="200" />
+        <di:waypoint x="730" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1jmtb8i_di" bpmnElement="Flow_1jmtb8i">
+        <di:waypoint x="830" y="200" />
+        <di:waypoint x="882" y="200" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

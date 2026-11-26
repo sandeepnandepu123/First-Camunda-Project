@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_14abgpq" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.49.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+  <bpmn:collaboration id="Collaboration_16r58sv">
+    <bpmn:participant id="Participant_1p46quu" name="Listners Example" processRef="ListnersExample" />
+  </bpmn:collaboration>
+  <bpmn:process id="ListnersExample" name="ListnersExample" isExecutable="true" camunda:historyTimeToLive="30">
+    <bpmn:extensionElements>
+      <camunda:executionListener event="start">
+        <camunda:script scriptFormat="JavaScript">print('Step -1 : start process Execution');</camunda:script>
+      </camunda:executionListener>
+      <camunda:executionListener event="end">
+        <camunda:script scriptFormat="JavaScript">print('Step -2 : End process level Execution');</camunda:script>
+      </camunda:executionListener>
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:extensionElements>
+        <camunda:executionListener event="start">
+          <camunda:script scriptFormat="JavaScript">print('Step -3 : start Event Execution');</camunda:script>
+        </camunda:executionListener>
+      </bpmn:extensionElements>
+      <bpmn:outgoing>Flow_0jm5auv</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:scriptTask id="Activity_16475gu" name="Make Leave Request" scriptFormat="JavaScript">
+      <bpmn:extensionElements>
+        <camunda:executionListener event="start">
+          <camunda:script scriptFormat="JavaScript">print('Step -4 : Before Starting Script Execution');</camunda:script>
+        </camunda:executionListener>
+        <camunda:executionListener event="end">
+          <camunda:script scriptFormat="JavaScript">print('Step -5.1 : After completing Script Execution');
+execution.setVariable("approver","");</camunda:script>
+        </camunda:executionListener>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0jm5auv</bpmn:incoming>
+      <bpmn:outgoing>Flow_0tkfxg0</bpmn:outgoing>
+      <bpmn:script>print('From Script Task...');</bpmn:script>
+    </bpmn:scriptTask>
+    <bpmn:userTask id="Activity_03tna7f" name="Manager Approval" camunda:assignee="${approver}">
+      <bpmn:extensionElements>
+        <camunda:taskListener event="create">
+          <camunda:script scriptFormat="JavaScript">print('Step -5 : Before Creating Script Execution');
+var JavaDate = Java.type("java.util.Date");
+task.setVariable("approver","demo");
+task.setPriority(50);
+task.setDueDate(new JavaDate(Date.now() + 24 * 60 * 60 * 1000));</camunda:script>
+        </camunda:taskListener>
+        <camunda:taskListener event="assignment">
+          <camunda:script scriptFormat="JavaScript">print('Step -6 : Before assigning Level Event Execution');
+task.setVariable("approver","demo");</camunda:script>
+        </camunda:taskListener>
+        <camunda:taskListener event="update">
+          <camunda:script scriptFormat="JavaScript">print('Step -7 : Before update level Execution');</camunda:script>
+        </camunda:taskListener>
+        <camunda:taskListener event="complete">
+          <camunda:script scriptFormat="JavaScript">print('Step -8: Before Complete level Event Execution');
+task.setVariable("isApproved",true);</camunda:script>
+        </camunda:taskListener>
+        <camunda:executionListener event="start">
+          <camunda:script scriptFormat="JavaScript">print('Step -9: Executing from Executing Listeners');</camunda:script>
+        </camunda:executionListener>
+        <camunda:executionListener event="end">
+          <camunda:script scriptFormat="JavaScript">print('Step -10 : Executing from End Event Execution Listener');</camunda:script>
+        </camunda:executionListener>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0tkfxg0</bpmn:incoming>
+      <bpmn:outgoing>Flow_0rj8uea</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_0jm5auv" sourceRef="StartEvent_1" targetRef="Activity_16475gu" />
+    <bpmn:sequenceFlow id="Flow_0tkfxg0" sourceRef="Activity_16475gu" targetRef="Activity_03tna7f">
+      <bpmn:extensionElements />
+    </bpmn:sequenceFlow>
+    <bpmn:exclusiveGateway id="Gateway_1f4trea" default="Flow_00j0hhl">
+      <bpmn:incoming>Flow_0rj8uea</bpmn:incoming>
+      <bpmn:outgoing>Flow_1p5u087</bpmn:outgoing>
+      <bpmn:outgoing>Flow_00j0hhl</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_0rj8uea" sourceRef="Activity_03tna7f" targetRef="Gateway_1f4trea" />
+    <bpmn:sequenceFlow id="Flow_1p5u087" sourceRef="Gateway_1f4trea" targetRef="Activity_03u6j1y">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${isApproved == true}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:userTask id="Activity_03u6j1y" name="Out of Office Notification">
+      <bpmn:incoming>Flow_1p5u087</bpmn:incoming>
+      <bpmn:outgoing>Flow_1tts9qx</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Event_099be8y" name="Approved">
+      <bpmn:incoming>Flow_1tts9qx</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1tts9qx" sourceRef="Activity_03u6j1y" targetRef="Event_099be8y" />
+    <bpmn:sequenceFlow id="Flow_00j0hhl" sourceRef="Gateway_1f4trea" targetRef="Event_1ro3lgy" />
+    <bpmn:endEvent id="Event_1ro3lgy" name="Rejected">
+      <bpmn:incoming>Flow_00j0hhl</bpmn:incoming>
+    </bpmn:endEvent>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_16r58sv">
+      <bpmndi:BPMNShape id="Participant_1p46quu_di" bpmnElement="Participant_1p46quu" isHorizontal="true">
+        <dc:Bounds x="122" y="80" width="828" height="300" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="172" y="172" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1nu1xzq_di" bpmnElement="Activity_16475gu">
+        <dc:Bounds x="260" y="150" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0dl7j32_di" bpmnElement="Activity_03tna7f">
+        <dc:Bounds x="420" y="150" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1f4trea_di" bpmnElement="Gateway_1f4trea" isMarkerVisible="true">
+        <dc:Bounds x="585" y="165" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_13i7ogn_di" bpmnElement="Activity_03u6j1y">
+        <dc:Bounds x="700" y="150" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_099be8y_di" bpmnElement="Event_099be8y">
+        <dc:Bounds x="872" y="172" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="866" y="215" width="74" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1ro3lgy_di" bpmnElement="Event_1ro3lgy">
+        <dc:Bounds x="872" y="282" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="869" y="325" width="61" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0jm5auv_di" bpmnElement="Flow_0jm5auv">
+        <di:waypoint x="208" y="190" />
+        <di:waypoint x="260" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0tkfxg0_di" bpmnElement="Flow_0tkfxg0">
+        <di:waypoint x="360" y="190" />
+        <di:waypoint x="420" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0rj8uea_di" bpmnElement="Flow_0rj8uea">
+        <di:waypoint x="520" y="190" />
+        <di:waypoint x="585" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1p5u087_di" bpmnElement="Flow_1p5u087">
+        <di:waypoint x="635" y="190" />
+        <di:waypoint x="700" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1tts9qx_di" bpmnElement="Flow_1tts9qx">
+        <di:waypoint x="800" y="190" />
+        <di:waypoint x="872" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_00j0hhl_di" bpmnElement="Flow_00j0hhl">
+        <di:waypoint x="610" y="215" />
+        <di:waypoint x="610" y="300" />
+        <di:waypoint x="872" y="300" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

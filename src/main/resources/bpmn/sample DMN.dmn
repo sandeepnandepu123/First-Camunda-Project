@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="Definitions_0l08kva" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.49.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+  <decision id="DishToBePrepared" name="DishToBePrepared" camunda:historyTimeToLive="P10D">
+    <decisionTable id="DecisionTable_0rxxnmb">
+      <input id="Input_1" label="day Event">
+        <inputExpression id="InputExpression_1" typeRef="string">
+          <text>dayEvent</text>
+        </inputExpression>
+      </input>
+      <input id="InputClause_0gwbnq8" label="number Of Guests">
+        <inputExpression id="LiteralExpression_1so2191" typeRef="integer">
+          <text>guestCount</text>
+        </inputExpression>
+      </input>
+      <output id="Output_1" label="Dish To be Prepared" name="finalDishName" typeRef="string" />
+      <output id="OutputClause_1o9e3rp" label="Dish Status" name="DishStatus" typeRef="string" />
+      <rule id="DecisionRule_1t8g730">
+        <inputEntry id="UnaryTests_1ut4p4m">
+          <text>"Breakfast"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0kxkcgo">
+          <text>&lt;= 5</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0zv74av">
+          <text>"Dosa"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_18em4hl">
+          <text>"Finished"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1liec7o">
+        <inputEntry id="UnaryTests_05sixh7">
+          <text>"Breakfast"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1us2je2">
+          <text>&gt;5</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_072q95e">
+          <text>"Pongal"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_03yvjlv">
+          <text>"Finished"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1xxflrv">
+        <inputEntry id="UnaryTests_1txyd7i">
+          <text>"Lunch"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1pi647t">
+          <text>&lt; 5</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1fskwam">
+          <text>"chicken Biryani"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1kv6fjt">
+          <text>"In Progress"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1uu4klk">
+        <inputEntry id="UnaryTests_1dwfxci">
+          <text>"Lunch"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_09wgq0g">
+          <text>&gt;= 5</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1u16dg0">
+          <text>"Rice,chichen curry"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_15osk2k">
+          <text>"Finished"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1ps83wi">
+        <inputEntry id="UnaryTests_05kzaud">
+          <text>"Dinner"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_09th6fo">
+          <text>&lt;= 5</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1vljytv">
+          <text>"chapathi, veg curry"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0se9ma8">
+          <text>"In Progress"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_07g84ec">
+        <description>As the no of guests are more, preparing idly and sambar is easy.</description>
+        <inputEntry id="UnaryTests_1rzktso">
+          <text>"Dinner"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0pa7tvt">
+          <text>&gt; 5</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_06g5u4i">
+          <text>"Idly, sambar"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_15t6rq1">
+          <text>"In Progress"</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape id="Decision_0r3z8q7_di" dmnElementRef="DishToBePrepared">
+        <dc:Bounds height="80" width="180" x="160" y="100" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
